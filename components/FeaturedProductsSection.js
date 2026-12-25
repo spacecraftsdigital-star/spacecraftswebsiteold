@@ -7,6 +7,7 @@ import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import styles from './FeaturedProductsSection.module.css'
 import ProductOfferRow from './ProductOfferRow'
+import { rewritePublicImageUrl } from '../lib/publicImageUrl'
 
 var tabs = [
   { id: 'bestsellers', label: 'Bestsellers', icon: '★' },
@@ -23,7 +24,7 @@ function formatPriceParts(amount) {
 }
 
 function FeaturedProductCard({ product }) {
-  var imageUrl = product.images?.[0] || product.coverImage || '/placeholder-product.jpg'
+  var imageUrl = rewritePublicImageUrl(product.images?.[0] || product.coverImage) || '/placeholder-product.jpg'
   var hasDiscount = product.discount_price && product.discount_price < product.price
   var finalPrice = hasDiscount ? product.discount_price : product.price
   var discountPercentage = hasDiscount

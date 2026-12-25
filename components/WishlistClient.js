@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { supabase } from '../lib/supabaseClient'
 import { authenticatedFetch } from '../lib/authenticatedFetch'
+import { rewritePublicImageUrl } from '../lib/publicImageUrl'
 
 export default function WishlistClient() {
   const [items, setItems] = useState([])
@@ -155,7 +156,7 @@ export default function WishlistClient() {
               <div className="card-image-wrapper">
                 <Link href={`/products/${item.slug}`} target="_blank" rel="noopener noreferrer" className="card-image">
                   <Image 
-                    src={item.image_url} 
+                    src={rewritePublicImageUrl(item.image_url)} 
                     alt={item.name}
                     width={280}
                     height={280}

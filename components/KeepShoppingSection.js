@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../app/providers/AuthProvider'
 import { getLocalViewHistoryIds, hasViewHistory } from '../lib/useProductViewTracker'
 import styles from './KeepShoppingSection.module.css'
+import { rewritePublicImageUrl } from '../lib/publicImageUrl'
 
 /* ─── SVG Icons ─── */
 const ChevronLeft = () => (
@@ -63,7 +64,7 @@ function SkeletonGroup() {
 
 /* ─── Related Product Card ─── */
 function RelatedCard({ product, index }) {
-  const imageUrl = product.images?.[0] || '/placeholder-product.jpg'
+  const imageUrl = rewritePublicImageUrl(product.images?.[0]) || '/placeholder-product.jpg'
   const finalPrice = product.discount_price || product.price
   const canBuyOnline = !!(product.shipping_length && product.shipping_width && product.shipping_height)
 
@@ -107,7 +108,7 @@ function RelatedCard({ product, index }) {
 
 /* ─── Main Product Card ─── */
 function MainProductCard({ product }) {
-  const imageUrl = product.images?.[0] || '/placeholder-product.jpg'
+  const imageUrl = rewritePublicImageUrl(product.images?.[0]) || '/placeholder-product.jpg'
   const finalPrice = product.discount_price || product.price
   const discount = product.discount_price
     ? Math.round(((product.price - product.discount_price) / product.price) * 100)

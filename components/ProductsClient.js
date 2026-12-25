@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import ProductOfferRow from './ProductOfferRow'
+import { rewritePublicImageUrl } from '../lib/publicImageUrl'
 
 const NAV_TAGS = [
   { slug: 'living-room', name: 'Living Room' },
@@ -1311,7 +1312,7 @@ function ProductCard({ product, view }) {
     : 0
 
   const displayPrice = product.discount_price || product.price
-  const mainImage = product.images?.[0]?.url || '/placeholder-product.jpg'
+  const mainImage = rewritePublicImageUrl(product.images?.[0]?.url) || '/placeholder-product.jpg'
 
   return (
     <Link 

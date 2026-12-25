@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 import { NextResponse } from 'next/server'
 import { createSupabaseRouteHandlerClient, createSupabaseServerClient } from '../../../lib/supabaseClient'
+import { rewritePublicImageUrl } from '../../../lib/publicImageUrl'
 
 /**
  * GET /api/browsing-history
@@ -81,7 +82,7 @@ export async function GET(request) {
         relatedProducts.forEach(rp => {
           relatedMap[rp.id] = {
             ...rp,
-            images: rp.product_images?.sort((a, b) => a.position - b.position).map(img => img.url) || []
+            images: rp.product_images?.sort((a, b) => a.position - b.position).map(img => rewritePublicImageUrl(img.url)) || []
           }
           delete relatedMap[rp.id].product_images
         })
@@ -93,7 +94,7 @@ export async function GET(request) {
     products.forEach(p => {
       productMap[p.id] = {
         ...p,
-        images: p.product_images?.sort((a, b) => a.position - b.position).map(img => img.url) || [],
+        images: p.product_images?.sort((a, b) => a.position - b.position).map(img => rewritePublicImageUrl(img.url)) || [],
         relatedProducts: (p.related_product_ids || [])
           .map(rid => relatedMap[rid])
           .filter(Boolean)

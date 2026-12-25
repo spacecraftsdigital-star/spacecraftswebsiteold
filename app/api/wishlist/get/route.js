@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 import { NextResponse } from 'next/server'
 import { createSupabaseRouteHandlerClient } from '../../../../lib/supabaseClient'
+import { rewritePublicImageUrl } from '../../../../lib/publicImageUrl'
 
 export async function GET(request) {
   try {
@@ -77,7 +78,7 @@ export async function GET(request) {
       name: item.products.name,
       price: item.products.discount_price || item.products.price,
       originalPrice: item.products.price,
-      image_url: imageMap[item.product_id] || '/placeholder-product.svg',
+      image_url: rewritePublicImageUrl(imageMap[item.product_id]) || '/placeholder-product.svg',
       slug: item.products.slug,
       stock: item.products.stock,
       created_at: item.created_at

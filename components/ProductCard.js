@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { authenticatedFetch } from '../lib/authenticatedFetch'
 import ProductOfferRow from './ProductOfferRow'
+import { rewritePublicImageUrl } from '../lib/publicImageUrl'
 
 export default function ProductCard({ product }) {
   const [isHovered, setIsHovered] = useState(false)
@@ -22,7 +23,7 @@ export default function ProductCard({ product }) {
     : 0
 
   const finalPrice = product.discount_price || product.price
-  const imageUrl = product.images?.[0] || product.coverImage || '/placeholder-product.jpg'
+  const imageUrl = rewritePublicImageUrl(product.images?.[0] || product.coverImage) || '/placeholder-product.jpg'
   const canBuyOnline = !!(product.shipping_length && product.shipping_width && product.shipping_height)
 
   return (

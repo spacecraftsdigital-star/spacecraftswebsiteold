@@ -6,6 +6,7 @@ import { useAuth } from '../app/providers/AuthProvider'
 import { useRouter } from 'next/navigation'
 import { authenticatedFetch } from '../lib/authenticatedFetch'
 import styles from './Header.module.css'
+import { rewritePublicImageUrl } from '../lib/publicImageUrl'
 
 export default function Header() {
   const [query, setQuery] = useState('')
@@ -495,7 +496,7 @@ export default function Header() {
                         <div className={styles['result-image']}>
                           {product.image_url ? (
                             <Image
-                              src={product.image_url}
+                              src={rewritePublicImageUrl(product.image_url)}
                               alt={product.name}
                               width={50}
                               height={50}

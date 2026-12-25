@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../lib/supabaseClient'
 import { authenticatedFetch } from '../lib/authenticatedFetch'
+import { rewritePublicImageUrl } from '../lib/publicImageUrl'
 
 export default function CartClient() {
   const router = useRouter()
@@ -490,7 +491,7 @@ export default function CartClient() {
                       const mrp = item.originalPrice || item.products?.price || price
                       const discount = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0
                       const qty = item.quantity || 1
-                      const image = item.image_url || item.products?.image_url || item.products?.images?.[0]?.url || '/placeholder-product.svg'
+                      const image = rewritePublicImageUrl(item.image_url || item.products?.image_url || item.products?.images?.[0]?.url) || '/placeholder-product.svg'
                       const pid = item.product_id || item.products?.id
                       const isUpdating = updatingId === pid
                       return (
@@ -539,7 +540,7 @@ export default function CartClient() {
                     {items.map(item => {
                       const price = item.price || item.products?.discount_price || item.products?.price || 0
                       const qty = item.quantity || 1
-                      const image = item.image_url || item.products?.image_url || item.products?.images?.[0]?.url || '/placeholder-product.svg'
+                      const image = rewritePublicImageUrl(item.image_url || item.products?.image_url || item.products?.images?.[0]?.url) || '/placeholder-product.svg'
                       return (
                         <div key={item.id || item.product_id} className="review-item">
                           <div className="review-thumb"><Image src={image} alt={item.name || item.products?.name || 'Product'} width={50} height={50} style={{ objectFit: 'contain' }} /></div>

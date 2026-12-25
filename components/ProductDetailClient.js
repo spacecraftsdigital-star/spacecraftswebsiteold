@@ -14,22 +14,29 @@ import { trackProductView } from '../lib/useProductViewTracker'
 import { useAuth } from '../app/providers/AuthProvider'
 import ProductOfferRow from './ProductOfferRow'
 import { trackClickToWhatsapp, trackGenerateLead } from '../lib/gtagClient'
+import { rewriteImageList, rewriteProductImages, rewritePublicImageUrl } from '../lib/publicImageUrl'
 
 export default function ProductDetailClient({ 
   product, 
-  images, 
+  images: rawImages, 
   category, 
   brand, 
-  variants, 
+  variants: rawVariants, 
   offers, 
   warranties, 
   emiOptions, 
   stores, 
   specifications,
-  relatedProducts, 
+  relatedProducts: rawRelatedProducts, 
   reviews,
   pageSeo,
 }) {
+  const images = rewriteImageList(rawImages || [])
+  const variants = (rawVariants || []).map((variant) => ({
+    ...variant,
+    image_url: rewritePublicImageUrl(variant.image_url),
+  }))
+  const relatedProducts = (rawRelatedProducts || []).map(rewriteProductImages)
   const router = useRouter()
   const { isAuthenticated } = useAuth()
 
@@ -4252,7 +4259,7 @@ function formatPriceParts(amount) {
 }
 
 function RelatedProductCard({ product }) {
-  const imageUrl = product.images?.[0]?.url || product.images?.[0] || product.coverImage || '/placeholder-product.jpg'
+  const imageUrl = rewritePublicImageUrl(product.images?.[0]?.url || product.images?.[0] || product.coverImage) || '/placeholder-product.jpg'
   const hasDiscount = product.discount_price && product.discount_price < product.price
   const finalPrice = hasDiscount ? product.discount_price : product.price
   const priceParts = formatPriceParts(finalPrice)
